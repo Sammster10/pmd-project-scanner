@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'edu.vt.cs.webcat'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'dist/lib/pmd', include: ['*.jar'])
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('jar') {
+    archiveFileName = 'pmd-project-scanner-runner.jar'
+    destinationDirectory = layout.projectDirectory.dir('dist/lib/runner')
+    manifest {
+        attributes('Main-Class': 'webcat.tools.PmdProjectScanner')
+    }
+}
+
+tasks.named('clean') {
+    delete layout.projectDirectory.file(
+        'dist/lib/runner/pmd-project-scanner-runner.jar')
+}
+
+tasks.register('distZip', Zip) {
+    dependsOn tasks.named('jar')
+    archiveFileName = 'pmd-project-scanner.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+
+    from('dist') {
+        exclude 'run-pmd.sh'
+    }
+    from('dist/run-pmd.sh') {
+        filePermissions {
+            unix('rwxr-xr-x')
+        }
+    }
+}

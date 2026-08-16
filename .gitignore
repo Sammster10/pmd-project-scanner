@@ -1,0 +1,14 @@
+.gradle/
+build/
+out/
+*.iml
+
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/copilot.data.migration.ask2agent.xml
+
+reports/
+*-test-reports/
+
+.idea
