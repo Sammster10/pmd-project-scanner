@@ -17,7 +17,7 @@
         <properties>
             <property name="maxLength" value="80"/>
             <property name="filePattern" value=".*Test\.java$"/>
-            <property name="filePatternMaxLength" value="0"/>
+            <property name="filePatternMaxLength" value="0"/> <!-- no limit in test files -->
             <property name="ignorePattern" value="^ *\* *[^ ]+$"/>
             <property name="message"
                       value="This line is longer than {0} characters. Break it into multiple lines so that it is easier to read."/>
@@ -117,7 +117,6 @@
         </description>
         <priority>3</priority>
         <properties>
-            <!-- Policy switches. Change these independently as requirements evolve. -->
             <property name="requireTypeJavadoc" value="true"/>
             <property name="requireExecutableJavadoc" value="true"/>
             <property name="requireFieldJavadoc" value="true"/>
@@ -175,7 +174,6 @@
         </properties>
     </rule>
 
-    <!-- Retains the previous per-file indentation inference policy. -->
     <rule name="IndentationRule"
           language="java"
           class="edu.vt.cs.webcat.rules.DynamicIndentationRule"
@@ -236,7 +234,8 @@
         <description>Enforce that a right curly brace is alone on its physical line.</description>
         <priority>3</priority>
         <properties>
-            <property name="allowSameLineBraceTransitions" value="true"/>
+            <!-- Setting this to true will allow cases such as `} else if (a < b) {`. it will enable other cases as well such as ` } catch (Exception e) {`, `} finally {`, and `} while (a < b)` in the case of do-while loops -->
+            <property name="allowSameLineBraceTransitions" value="false"/>
         </properties>
     </rule>
 
